@@ -1,0 +1,31 @@
+<!-- ==========================================================================
+     GADGET: GIFS LADO IZQUIERDO (Pares: gif_2.gif, gif_4.gif, gif_6.gif)
+     Pegar en: Diseño -> Barra lateral IZQUIERDA -> Añadir un gadget -> HTML/JavaScript
+     ========================================================================== -->
+<div class="fa-gif-stack">
+  <!-- EDITAR AQUÍ: GIFs pares en la barra izquierda -->
+  <img src="assets/gif_2.gif" alt="GIF izquierdo 2" class="fa-gif-item" loading="lazy">
+  <img src="assets/gif_4.gif" alt="GIF izquierdo 4" class="fa-gif-item" loading="lazy">
+  <img src="assets/gif_6.gif" alt="GIF izquierdo 6" class="fa-gif-item" loading="lazy">
+</div>
+
+<style>
+.fa-gif-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.fa-gif-item {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  border: 1px solid rgba(142, 180, 207, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 45, 85, 0.18);
+  transition: transform 0.2s ease;
+}
+.fa-gif-item:hover {
+  transform: scale(1.03);
+}
+</style>

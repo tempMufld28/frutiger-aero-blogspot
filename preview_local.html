@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDITAR AQUÍ: Título de la pestaña del navegador -->
+  <title>Mi Espacio Frutiger Aero - Vista Previa</title>
+  <link rel="stylesheet" href="01_tema_base_aero.css">
+  <style>
+    .preview-layout {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 14px 32px 14px;
+    }
+    .preview-columns {
+      display: grid;
+      grid-template-columns: 265px 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .preview-columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-layout">
+    <!-- ====================================================================
+         BARRA SUPERIOR (CABECERA)
+         EDITAR AQUÍ: Cambia el título y subtítulo de tu blog.
+         (En Blogger esto se edita en: Diseño -> Cabecera -> Editar)
+         ==================================================================== -->
+    <header class="header-outer Header">
+      <h1>Mi Espacio Frutiger Aero</h1>
+      <div class="description">Blog personal • Naturaleza, música y nostalgia Windows 7</div>
+    </header>
+
+    <div class="preview-columns">
+      <!-- BARRA IZQUIERDA (Perfil, Reproductor, GIFs pares: 2, 4 y 6) -->
+      <aside class="sidebar">
+        <div class="widget">
+          <!-- EDITAR AQUÍ: Título de la ventana de perfil -->
+          <h2>Perfil de Usuario</h2>
+          <div class="widget-content" id="slot-user"></div>
+        </div>
+        <div class="widget">
+          <!-- EDITAR AQUÍ: Título de la ventana del reproductor -->
+          <h2>Reproductor</h2>
+          <div class="widget-content" id="slot-player"></div>
+        </div>
+        <div class="widget">
+          <!-- EDITAR AQUÍ: Título de la ventana de GIFs izquierda -->
+          <h2>Galería Aero</h2>
+          <div class="widget-content" id="slot-gifs-left"></div>
+        </div>
+      </aside>
+
+      <!-- CENTRO (Entradas del blog) -->
+      <main>
+        <article class="post-outer">
+          <div class="post">
+            <!-- EDITAR AQUÍ: Título y contenido de ejemplo de tu entrada -->
+            <h3 class="post-title"><a href="#">¡Bienvenidos a mi nuevo Blogspot Aero!</a></h3>
+            <p style="font-size:13.5px; line-height:1.55;">
+              Vista previa local actualizada: ventanas más translúcidas estilo <strong>Windows 7 Aero Glass</strong>
+              con botones de ventana bien formados, tus 9 canciones de <em>The City Reviewer - BLUR</em>,
+              GIFs pares (<code>gif_2</code>, <code>gif_4</code>, <code>gif_6</code>) a la izquierda,
+              GIFs impares (<code>gif_1</code>, <code>gif_3</code>) a la derecha, calculadora translúcida
+              y tus enlaces de Instagram, Facebook y TikTok en una sola línea.
+            </p>
+          </div>
+        </article>
+      </main>
+
+      <!-- BARRA DERECHA (Redes Sociales, Calculadora, GIFs impares: 1 y 3) -->
+      <aside class="sidebar">
+        <div class="widget">
+          <!-- EDITAR AQUÍ: Título de la ventana de redes sociales -->
+          <h2>Redes Sociales</h2>
+          <div class="widget-content" id="slot-social"></div>
+        </div>
+        <div class="widget">
+          <!-- EDITAR AQUÍ: Título de la ventana de calculadora -->
+          <h2>Calculadora</h2>
+          <div class="widget-content" id="slot-calc"></div>
+        </div>
+        <div class="widget">
+          <!-- EDITAR AQUÍ: Título de la ventana de GIFs derecha -->
+          <h2>Stamps &amp; GIFs</h2>
+          <div class="widget-content" id="slot-gifs-right"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    async function loadWidget(file, targetId) {
+      const res = await fetch(file);
+      const html = await res.text();
+      const container = document.getElementById(targetId);
+      container.innerHTML = html;
+      container.querySelectorAll('script').forEach(oldScript => {
+        const s = document.createElement('script');
+        s.textContent = oldScript.textContent;
+        document.body.appendChild(s);
+      });
+    }
+    loadWidget('02_perfil_usuario.html', 'slot-user');
+    loadWidget('03_reproductor_musica.html', 'slot-player');
+    loadWidget('04_gifs_izquierda.html', 'slot-gifs-left');
+    loadWidget('07_redes_sociales.html', 'slot-social');
+    loadWidget('06_calculadora_vista.html', 'slot-calc');
+    loadWidget('05_gifs_derecha.html', 'slot-gifs-right');
+  </script>
+</body>
+</html>

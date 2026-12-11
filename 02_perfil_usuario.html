@@ -1,0 +1,52 @@
+<!-- ==========================================================================
+     GADGET: PERFIL DE USUARIO (usa usuario.gif)
+     Pegar en: Diseño -> Barra lateral -> Añadir un gadget -> HTML/JavaScript
+     ========================================================================== -->
+<div class="fa-user-card">
+  <div class="fa-user-avatar-wrap">
+    <!-- EDITAR AQUÍ: Reemplaza la ruta si usas otra imagen -->
+    <img src="assets/usuario.gif" alt="Avatar de usuario" class="fa-user-avatar">
+  </div>
+  <div class="fa-user-meta">
+    <!-- EDITAR AQUÍ: Cambia el nombre de usuario / título de tu perfil -->
+    <div class="fa-user-name">Mi Espacio Aero</div>
+    <!-- EDITAR AQUÍ: Cambia tu descripción o biografía -->
+    <div class="fa-user-bio">Bienvenido a mi rincón digital estilo 2008. Música, GIFs y buena vibra.</div>
+  </div>
+</div>
+
+<style>
+.fa-user-card {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.fa-user-avatar-wrap {
+  padding: 5px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(212, 236, 250, 0.65) 50%, rgba(179, 220, 242, 0.65) 100%);
+  border: 1px solid rgba(110, 168, 204, 0.85);
+  box-shadow: 0 3px 10px rgba(0, 55, 100, 0.2), inset 0 1px 0 #ffffff;
+}
+.fa-user-avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid #88b8d6;
+}
+.fa-user-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b4a78;
+}
+.fa-user-bio {
+  font-size: 12px;
+  color: #244459;
+  line-height: 1.38;
+}
+</style>

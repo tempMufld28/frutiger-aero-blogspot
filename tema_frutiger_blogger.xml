@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <b:include data='blog' name='all-head-content'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+
+  <b:skin><![CDATA[
+/* ==========================================================================
+   FRUTIGER AERO / WINDOWS 7 GLASS - TEMA COMPLETO PARA BLOGGER
+   Repo de recursos: https://github.com/tempMufld28/frutiger-aero-blogspot
+
+   DONDE EDITAR TEXTOS EN BLOGGER:
+   - Barra superior (Título y descripción del blog):
+     Blogger -> Diseño -> Cabecera -> Editar.
+   - Títulos y textos de cada ventana (Perfil, Reproductor, Redes, etc.):
+     Blogger -> Diseño -> Editar en el gadget correspondiente.
+   ========================================================================== */
+
+:root {
+  --fa-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --fa-glass-tint: rgba(175, 224, 248, 0.30);
+  --fa-glass-edge: rgba(255, 255, 255, 0.85);
+  --fa-glass-dark: rgba(14, 48, 76, 0.58);
+  --fa-inner-bg: rgba(255, 255, 255, 0.66);
+  --fa-inner-border: rgba(120, 170, 205, 0.72);
+  --fa-text: #0f2638;
+  --fa-green-accent: #1d9e40;
+  --fa-blue-accent: #1469b8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--fa-font);
+  color: var(--fa-text);
+  background-color: #1c8fd9;
+  /* EDITAR AQUÍ si cambias el nombre de tu repo en GitHub */
+  background-image: url('https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/fondo.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  margin: 0;
+  padding: 0;
+}
+
+.fa-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 14px 36px 14px;
+}
+
+.fa-columns {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr) 270px;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .fa-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR (CABECERA AERO GLASS)
+   ========================================================================== */
+.header-outer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(205, 236, 252, 0.40) 48%,
+    rgba(145, 208, 242, 0.36) 52%,
+    rgba(215, 244, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid var(--fa-glass-dark);
+  border-radius: 10px;
+  box-shadow:
+    0 8px 24px rgba(0, 35, 65, 0.28),
+    inset 0 1px 0 var(--fa-glass-edge),
+    inset 0 0 16px rgba(255, 255, 255, 0.35);
+  margin: 0 0 18px 0;
+  padding: 12px 20px;
+}
+
+.Header h1,
+.Header h1 a {
+  font-family: var(--fa-font);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+  color: #092a44;
+  text-decoration: none;
+  text-shadow: 0 0 10px #ffffff, 0 0 16px rgba(255, 255, 255, 0.95);
+  letter-spacing: -0.3px;
+}
+
+.Header .description {
+  margin: 4px 0 0 0;
+  color: #103f5e;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.95);
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   VENTANAS ESTILO WINDOWS 7 AERO GLASS
+   ========================================================================== */
+.post-outer,
+.sidebar .widget {
+  position: relative;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.06) 36%,
+      rgba(255, 255, 255, 0.26) 64%,
+      rgba(255, 255, 255, 0.08) 100%
+    ),
+    var(--fa-glass-tint);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--fa-glass-dark);
+  border-radius: 8px;
+  padding: 6px 8px 8px 8px;
+  margin-bottom: 18px;
+  box-shadow:
+    0 10px 26px rgba(0, 30, 60, 0.30),
+    inset 0 1px 0 var(--fa-glass-edge),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+}
+
+.post-outer {
+  padding-top: 28px;
+}
+
+/* Botones reales estilo Windows 7 (Minimizar, Expandir, Cerrar) */
+.sidebar .widget::after,
+.post-outer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 7px;
+  width: 99px;
+  height: 20px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 99px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='99' height='20' viewBox='0 0 99 20'%3E%3Cdefs%3E%3ClinearGradient id='gBtn' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.62'/%3E%3Cstop offset='48%25' stop-color='%23d8eefc' stop-opacity='0.34'/%3E%3Cstop offset='52%25' stop-color='%238bc2e6' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23c6e8fa' stop-opacity='0.44'/%3E%3C/linearGradient%3E%3ClinearGradient id='gClose' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f6aba0'/%3E%3Cstop offset='48%25' stop-color='%23e26656'/%3E%3Cstop offset='52%25' stop-color='%23c32b1c'/%3E%3Cstop offset='100%25' stop-color='%23de5544'/%3E%3C/linearGradient%3E%3CclipPath id='winBtns'%3E%3Cpath d='M0.5,0 H98.5 V16 A3.5,3.5 0 0 1 95,19.5 H4 A3.5,3.5 0 0 1 0.5,16 Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23winBtns)'%3E%3Crect x='0' y='0' width='55' height='20' fill='url(%23gBtn)'/%3E%3Crect x='55' y='0' width='44' height='20' fill='url(%23gClose)'/%3E%3Cline x1='27.5' y1='0' x2='27.5' y2='20' stroke='%231b405c' stroke-opacity='0.52' stroke-width='1'/%3E%3Cline x1='28.5' y1='0' x2='28.5' y2='20' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1'/%3E%3Cline x1='55' y1='0' x2='55' y2='20' stroke='%234d1a14' stroke-opacity='0.55' stroke-width='1'/%3E%3Cline x1='56' y1='0' x2='56' y2='20' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1'/%3E%3C/g%3E%3Cpath d='M0.5,0 V16 A3.5,3.5 0 0 0 4,19.5 H95 A3.5,3.5 0 0 0 98.5,16 V0' fill='none' stroke='%23163b57' stroke-opacity='0.65' stroke-width='1'/%3E%3Cpath d='M1.5,0 V15.8 A2.5,2.5 0 0 0 4,18.5 H95 A2.5,2.5 0 0 0 97.5,15.8 V0' fill='none' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='0.8'/%3E%3Crect x='9.5' y='11.5' width='9' height='2.6' rx='0.5' fill='%23ffffff' stroke='%23173c57' stroke-width='0.8'/%3E%3Crect x='36.5' y='5.5' width='10' height='8.5' rx='0.6' fill='none' stroke='%23173c57' stroke-width='2.4'/%3E%3Crect x='36.5' y='5.5' width='10' height='8.5' rx='0.6' fill='none' stroke='%23ffffff' stroke-width='1.3'/%3E%3Crect x='36.5' y='5.5' width='10' height='2.4' fill='%23ffffff' stroke='%23173c57' stroke-width='0.6'/%3E%3Cpath d='M72.5,5.8 L81.5,14.2 M81.5,5.8 L72.5,14.2' stroke='%2359120b' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M72.5,5.8 L81.5,14.2 M81.5,5.8 L72.5,14.2' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.sidebar .widget h2 {
+  font-family: var(--fa-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b2438;
+  text-shadow: 0 0 6px #ffffff, 0 0 10px #ffffff;
+  margin: 0 106px 7px 4px;
+  padding: 2px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar .widget .widget-content,
+.post {
+  background: var(--fa-inner-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--fa-inner-border);
+  border-radius: 4px;
+  padding: 10px;
+  box-shadow: inset 0 1px 3px rgba(0, 50, 90, 0.08), 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.date-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b2d48;
+  text-shadow: 0 0 6px #ffffff;
+  margin: 0 0 6px 4px;
+}
+
+.post-title,
+.post-title a {
+  font-family: var(--fa-font);
+  color: #0a4a7d;
+  font-weight: 600;
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.post-body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fa-text);
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.blog-pager {
+  text-align: center;
+  margin: 12px 0;
+  padding: 8px;
+  background: var(--fa-glass-tint);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--fa-glass-dark);
+  border-radius: 8px;
+}
+
+a {
+  color: var(--fa-blue-accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--fa-green-accent);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   ESTILOS DE GADGETS INTEGRADOS
+   ========================================================================== */
+/* Perfil de usuario */
+.fa-user-card {
+  font-family: var(--fa-font);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.fa-user-avatar-wrap {
+  padding: 5px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(212, 236, 250, 0.65) 50%, rgba(179, 220, 242, 0.65) 100%);
+  border: 1px solid rgba(110, 168, 204, 0.85);
+  box-shadow: 0 3px 10px rgba(0, 55, 100, 0.2), inset 0 1px 0 #ffffff;
+}
+.fa-user-avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid #88b8d6;
+}
+.fa-user-name { font-size: 14px; font-weight: 700; color: #0b4a78; }
+.fa-user-bio { font-size: 12px; color: #244459; line-height: 1.38; }
+
+/* Reproductor de música */
+.fa-wmp {
+  font-family: var(--fa-font);
+  background: linear-gradient(180deg, rgba(232, 245, 252, 0.72) 0%, rgba(198, 227, 245, 0.62) 48%, rgba(174, 212, 236, 0.58) 52%, rgba(216, 238, 251, 0.68) 100%);
+  border: 1px solid rgba(108, 158, 194, 0.85);
+  border-radius: 7px;
+  padding: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 8px rgba(0, 45, 85, 0.16);
+}
+.fa-wmp-screen {
+  display: flex; align-items: center; gap: 9px;
+  background: linear-gradient(180deg, rgba(7, 34, 56, 0.92) 0%, rgba(13, 62, 97, 0.9) 55%, rgba(9, 44, 71, 0.92) 100%);
+  border: 1px solid #4c89b5; border-radius: 5px; padding: 7px 9px; color: #d8f3ff;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.fa-wmp-vis {
+  width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 30% 25%, #b8f7ff, #1ca3ec 55%, #0c5280 100%);
+  color: #ffffff; font-size: 14px; box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+}
+.fa-wmp-vis.is-playing { animation: fa-wmp-pulse 1.5s infinite ease-in-out; }
+@keyframes fa-wmp-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.fa-wmp-meta { overflow: hidden; flex: 1; }
+.fa-wmp-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fa-wmp-time { font-size: 11px; color: #7dd3fc; margin-top: 2px; }
+.fa-wmp-seek { width: 100%; margin: 7px 0; accent-color: #1692d6; cursor: pointer; }
+.fa-wmp-controls { display: flex; align-items: center; gap: 5px; }
+.fa-wmp-btn {
+  font-family: var(--fa-font); border: 1px solid #3c78a3; border-radius: 14px;
+  padding: 4px 9px; color: #0b2d48; font-size: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #d4ecfa 49%, #aad6f2 51%, #e1f2fc 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.fa-wmp-btn:hover { filter: brightness(1.06); }
+.fa-wmp-play {
+  padding: 5px 14px; color: #ffffff; border-color: #0f568c;
+  background: linear-gradient(180deg, #8be0ff 0%, #1c8fe0 49%, #0d68b5 51%, #2ea3f2 100%);
+}
+.fa-wmp-vol { width: 58px; margin-left: auto; accent-color: #1692d6; cursor: pointer; }
+.fa-wmp-list {
+  list-style: none; margin: 8px 0 0 0; padding: 4px; max-height: 118px; overflow-y: auto;
+  background: rgba(255, 255, 255, 0.52); border: 1px solid rgba(130, 178, 212, 0.75); border-radius: 4px;
+}
+.fa-wmp-list li {
+  font-size: 11.5px; color: #10324c; padding: 4px 6px; border-radius: 3px; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fa-wmp-list li:hover { background: rgba(186, 230, 253, 0.65); }
+.fa-wmp-list li.is-active {
+  background: linear-gradient(180deg, rgba(134, 239, 172, 0.72), rgba(34, 197, 94, 0.62));
+  color: #063318; font-weight: 600;
+}
+.fa-wmp-archive-link {
+  display: block; margin-top: 8px; text-align: center; font-size: 11px; font-weight: 600;
+  color: #0d5085; background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(150, 195, 224, 0.85); border-radius: 4px; padding: 4px 6px;
+}
+.fa-wmp-archive-link:hover { background: rgba(255, 255, 255, 0.85); }
+
+/* GIFs laterales */
+.fa-gif-stack { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fa-gif-item {
+  display: block; max-width: 100%; height: auto; border-radius: 5px;
+  border: 1px solid rgba(142, 180, 207, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 45, 85, 0.18); transition: transform 0.2s ease;
+}
+.fa-gif-item:hover { transform: scale(1.03); }
+
+/* Redes sociales */
+.fa-social-widget { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.fa-social-banner {
+  display: block; max-width: 100%; height: auto; border-radius: 5px;
+  border: 1px solid rgba(142, 180, 207, 0.85); box-shadow: 0 2px 6px rgba(0, 45, 85, 0.16);
+}
+.fa-social-orbs {
+  display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 14px; width: 100%;
+}
+.fa-sorb {
+  position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 40, 75, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  transition: transform 0.2s ease, filter 0.2s ease; overflow: hidden;
+}
+.fa-sorb-green {
+  border: 1px solid #15803d;
+  background: linear-gradient(180deg, #bbf7d0 0%, #22c55e 45%, #15803d 55%, #16a34a 100%);
+}
+.fa-sorb-blue {
+  border: 1px solid #0e5a96;
+  background: linear-gradient(180deg, #bae6fd 0%, #0ea5e9 45%, #0369a1 55%, #0284c7 100%);
+}
+.fa-sorb::before {
+  content: ""; position: absolute; top: 2px; left: 16%; width: 68%; height: 42%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.12)); pointer-events: none;
+}
+.fa-sorb svg { width: 19px; height: 19px; position: relative; z-index: 1; filter: drop-shadow(0 1px 1px rgba(0, 30, 55, 0.45)); }
+.fa-sorb:hover { transform: translateY(-2px) scale(1.08); filter: brightness(1.08); }
+
+/* Calculadora translúcida global */
+.widget-content:has(.fa-win7-calc) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(130, 178, 212, 0.52);
+}
+.fa-win7-calc {
+  font-family: var(--fa-font);
+  background: linear-gradient(180deg, rgba(235, 248, 255, 0.36) 0%, rgba(185, 224, 246, 0.28) 100%);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(130, 178, 212, 0.65); border-radius: 6px; padding: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72); outline: none;
+}
+.fa-win7-disp {
+  background: linear-gradient(180deg, rgba(225, 242, 255, 0.50) 0%, rgba(255, 255, 255, 0.62) 100%);
+  border: 1px solid rgba(125, 168, 198, 0.72); border-radius: 4px; padding: 7px 9px;
+  text-align: right; font-size: 20px; font-weight: 600; color: #0b263b;
+  margin-bottom: 8px; overflow-x: auto; box-shadow: inset 0 1px 3px rgba(0, 40, 80, 0.12);
+}
+.fa-win7-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.fa-w7k {
+  font-family: var(--fa-font); font-size: 13px; font-weight: 600; color: #0f2c44;
+  padding: 7px 0; border-radius: 4px; border: 1px solid rgba(125, 168, 200, 0.68); cursor: pointer;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(232, 244, 252, 0.50) 48%, rgba(202, 228, 245, 0.44) 52%, rgba(235, 246, 255, 0.58) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.fa-w7k:hover {
+  border-color: rgba(60, 142, 201, 0.9);
+  background: linear-gradient(180deg, rgba(255, 252, 240, 0.80) 0%, rgba(255, 238, 196, 0.65) 48%, rgba(255, 217, 133, 0.62) 52%, rgba(255, 240, 202, 0.74) 100%);
+}
+.fa-w7k:active { transform: translateY(1px); }
+.fa-w7k-op {
+  background: linear-gradient(180deg, rgba(238, 247, 255, 0.58) 0%, rgba(208, 230, 247, 0.45) 48%, rgba(182, 214, 240, 0.42) 52%, rgba(218, 236, 250, 0.52) 100%);
+}
+.fa-w7k-eq {
+  color: #ffffff; border-color: rgba(23, 105, 48, 0.78);
+  background: linear-gradient(180deg, rgba(134, 239, 172, 0.82) 0%, rgba(34, 197, 94, 0.72) 48%, rgba(21, 128, 61, 0.74) 52%, rgba(34, 197, 94, 0.78) 100%);
+}
+.fa-w7k-eq:hover {
+  border-color: rgba(14, 79, 35, 0.9);
+  background: linear-gradient(180deg, rgba(167, 243, 208, 0.88) 0%, rgba(52, 211, 153, 0.78) 48%, rgba(22, 163, 74, 0.80) 52%, rgba(74, 222, 128, 0.85) 100%);
+}
+
+/* Scrollbar Windows 7 */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: rgba(230, 245, 255, 0.55); border-left: 1px solid #b5d2e6; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #e7f4fc 0%, #c1e0f4 50%, #a3cfe9 51%, #d6ecfa 100%);
+  border: 1px solid #7aa6c4; border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #d7f5e1 0%, #9ce8b6 50%, #74d996 51%, #b8f2cb 100%);
+  border-color: #22a847;
+}
+]]></b:skin>
+
+  <b:template-skin><![CDATA[
+body#layout .fa-columns { display: flex; gap: 12px; }
+body#layout .sidebar-left, body#layout .sidebar-right { width: 25%; }
+body#layout .main-outer { width: 50%; }
+]]></b:template-skin>
+</head>
+
+<body>
+  <div class='fa-shell'>
+    <!-- BARRA SUPERIOR (En Blogger edita título/subtítulo en Diseño -> Cabecera) -->
+    <header class='header-outer'>
+      <b:section class='header' id='header' maxwidgets='1' name='Cabecera' showaddelement='no'>
+        <b:widget id='Header1' locked='true' title='Mi Espacio Frutiger Aero (Cabecera)' type='Header'/>
+      </b:section>
+    </header>
+
+    <div class='fa-columns'>
+      <!-- BARRA IZQUIERDA: Perfil, Reproductor y GIFs Pares (2, 4, 6) -->
+      <aside class='sidebar sidebar-left'>
+        <b:section class='sidebar-section' id='sidebar-left' name='Barra Izquierda' showaddelement='yes'>
+          <b:widget id='HTML1' locked='false' title='Perfil de Usuario' type='HTML'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[
+<div class="fa-user-card">
+  <div class="fa-user-avatar-wrap">
+    <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/usuario.gif" alt="Avatar de usuario" class="fa-user-avatar"/>
+  </div>
+  <div class="fa-user-meta">
+    <!-- EDITAR AQUÍ: Nombre de usuario -->
+    <div class="fa-user-name">Mi Espacio Aero</div>
+    <!-- EDITAR AQUÍ: Descripción o biografía -->
+    <div class="fa-user-bio">Bienvenido a mi rincón digital estilo 2008. Música, GIFs y buena vibra.</div>
+  </div>
+</div>
+]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+              <div class='widget-content'><data:content/></div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='HTML2' locked='false' title='Reproductor' type='HTML'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[
+<div class="fa-wmp" role="region" aria-label="Reproductor de música">
+  <div class="fa-wmp-screen">
+    <div class="fa-wmp-vis" aria-hidden="true">♫</div>
+    <div class="fa-wmp-meta">
+      <div class="fa-wmp-title" id="fa-wmp-title">Cargando pista...</div>
+      <div class="fa-wmp-time" id="fa-wmp-time">00:00 / 00:00</div>
+    </div>
+  </div>
+  <input type="range" id="fa-wmp-seek" class="fa-wmp-seek" value="0" min="0" max="100" aria-label="Progreso"/>
+  <div class="fa-wmp-controls">
+    <button type="button" class="fa-wmp-btn" id="fa-wmp-prev" aria-label="Anterior">⏮</button>
+    <button type="button" class="fa-wmp-btn fa-wmp-play" id="fa-wmp-play" aria-label="Reproducir o pausar">▶</button>
+    <button type="button" class="fa-wmp-btn" id="fa-wmp-next" aria-label="Siguiente">⏭</button>
+    <input type="range" id="fa-wmp-vol" class="fa-wmp-vol" min="0" max="1" step="0.05" value="0.7" aria-label="Volumen"/>
+  </div>
+  <ul class="fa-wmp-list" id="fa-wmp-list" aria-label="Lista de reproducción"></ul>
+  <!-- EDITAR AQUÍ: Enlace inferior -->
+  <a href="https://frutigeraeroarchive.org/music_players/local" target="_blank" rel="noopener" class="fa-wmp-archive-link">
+    Abrir reproductor de Frutiger Aero Archive ↗
+  </a>
+  <audio id="fa-wmp-audio" preload="metadata"></audio>
+</div>
+<script>
+(function() {
+  /* EDITAR AQUÍ: Canciones de la playlist */
+  const TRACKS = [
+    { title: "01. Computadoras — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2003%20Computadoras.mp3" },
+    { title: "02. Games — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2004%20Games.mp3" },
+    { title: "03. Games Ⅱ — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2005%20Games%E2%85%A1.mp3" },
+    { title: "04. Fruits Ⅱ — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2006%20Fruits%E2%85%A1.mp3" },
+    { title: "05. LG — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2008%20LG.mp3" },
+    { title: "06. Local forecast 2005 — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2010%20Local%20forecast%202005.mp3" },
+    { title: "07. JUICE — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2012%20JUICE.mp3" },
+    { title: "08. Mío — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2013%20M%C3%ADo.mp3" },
+    { title: "09. Nieve sabor limón — The City Reviewer", url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2014%20Nieve%20sabor%20lim%C3%B3n.mp3" }
+  ];
+  let idx = 0;
+  const audio = document.getElementById('fa-wmp-audio');
+  const titleEl = document.getElementById('fa-wmp-title');
+  const timeEl = document.getElementById('fa-wmp-time');
+  const seek = document.getElementById('fa-wmp-seek');
+  const playBtn = document.getElementById('fa-wmp-play');
+  const vis = document.querySelector('.fa-wmp-vis');
+  const listEl = document.getElementById('fa-wmp-list');
+  const fmt = s => isNaN(s) ? "00:00" : String(Math.floor(s / 60)).padStart(2, '0') + ":" + String(Math.floor(s % 60)).padStart(2, '0');
+  function renderList() {
+    listEl.innerHTML = "";
+    TRACKS.forEach((t, i) => {
+      const li = document.createElement('li');
+      li.textContent = t.title;
+      if (i === idx) li.classList.add('is-active');
+      li.addEventListener('click', () => { load(i); playTrack(); });
+      listEl.appendChild(li);
+    });
+  }
+  function load(i) {
+    idx = (i + TRACKS.length) % TRACKS.length;
+    audio.src = TRACKS[idx].url;
+    titleEl.textContent = TRACKS[idx].title;
+    seek.value = 0;
+    timeEl.textContent = "00:00 / 00:00";
+    renderList();
+  }
+  function playTrack() { audio.play().then(() => { playBtn.textContent = "⏸"; vis.classList.add('is-playing'); }).catch(() => {}); }
+  function pauseTrack() { audio.pause(); playBtn.textContent = "▶"; vis.classList.remove('is-playing'); }
+  playBtn.addEventListener('click', () => audio.paused ? playTrack() : pauseTrack());
+  document.getElementById('fa-wmp-prev').addEventListener('click', () => { load(idx - 1); playTrack(); });
+  document.getElementById('fa-wmp-next').addEventListener('click', () => { load(idx + 1); playTrack(); });
+  document.getElementById('fa-wmp-vol').addEventListener('input', e => audio.volume = e.target.value);
+  seek.addEventListener('input', e => { if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration; });
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+    timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+  });
+  audio.addEventListener('ended', () => { load(idx + 1); playTrack(); });
+  audio.volume = 0.7;
+  load(0);
+})();
+</script>
+]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+              <div class='widget-content'><data:content/></div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='HTML3' locked='false' title='Galería Aero' type='HTML'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[
+<!-- GIFs PARES (Izquierda: gif_2, gif_4, gif_6) -->
+<div class="fa-gif-stack">
+  <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/gif_2.gif" alt="GIF izquierdo 2" class="fa-gif-item" loading="lazy"/>
+  <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/gif_4.gif" alt="GIF izquierdo 4" class="fa-gif-item" loading="lazy"/>
+  <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/gif_6.gif" alt="GIF izquierdo 6" class="fa-gif-item" loading="lazy"/>
+</div>
+]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+              <div class='widget-content'><data:content/></div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </aside>
+
+      <!-- COLUMNA CENTRAL: Entradas del blog -->
+      <main class='main-outer'>
+        <b:section class='main' id='main' name='Entradas' showaddelement='yes'>
+          <b:widget id='Blog1' locked='true' title='Entradas del blog' type='Blog'/>
+        </b:section>
+      </main>
+
+      <!-- BARRA DERECHA: Redes Sociales, Calculadora y GIFs Impares (1, 3) -->
+      <aside class='sidebar sidebar-right'>
+        <b:section class='sidebar-section' id='sidebar-right' name='Barra Derecha' showaddelement='yes'>
+          <b:widget id='HTML4' locked='false' title='Redes Sociales' type='HTML'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[
+<div class="fa-social-widget">
+  <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/invitacion_redes.gif" alt="Invitación a mis redes sociales" class="fa-social-banner" loading="lazy"/>
+  <!-- EDITAR AQUÍ: Enlaces de redes sociales en una sola línea -->
+  <nav class="fa-social-orbs" aria-label="Redes sociales">
+    <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="TikTok" title="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15 2.5h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V10a5.7 5.7 0 0 0-.9-.1A5.8 5.8 0 1 0 15 15.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-2.7-1.6z"/></svg>
+    </a>
+  </nav>
+</div>
+]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+              <div class='widget-content'><data:content/></div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='HTML5' locked='false' title='Calculadora' type='HTML'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[
+<div class="fa-win7-calc" tabindex="0" role="application" aria-label="Calculadora Windows 7">
+  <div class="fa-win7-disp" id="fa-win7-disp" aria-live="polite">0</div>
+  <div class="fa-win7-keys">
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="C">C</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="DEL">⌫</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="/">/</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="*">*</button>
+    <button type="button" class="fa-w7k" data-k="7">7</button>
+    <button type="button" class="fa-w7k" data-k="8">8</button>
+    <button type="button" class="fa-w7k" data-k="9">9</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="-">-</button>
+    <button type="button" class="fa-w7k" data-k="4">4</button>
+    <button type="button" class="fa-w7k" data-k="5">5</button>
+    <button type="button" class="fa-w7k" data-k="6">6</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="+">+</button>
+    <button type="button" class="fa-w7k" data-k="1">1</button>
+    <button type="button" class="fa-w7k" data-k="2">2</button>
+    <button type="button" class="fa-w7k" data-k="3">3</button>
+    <button type="button" class="fa-w7k fa-w7k-eq" data-k="=" style="grid-row: span 2;">=</button>
+    <button type="button" class="fa-w7k" data-k="0" style="grid-column: span 2;">0</button>
+    <button type="button" class="fa-w7k" data-k=".">.</button>
+  </div>
+</div>
+<script>
+(function() {
+  const disp = document.getElementById('fa-win7-disp');
+  const calc = document.querySelector('.fa-win7-calc');
+  let expr = "";
+  function safeCompute(str) {
+    if (!/^[0-9+\-*/.() ]+$/.test(str)) return "Error";
+    try {
+      const res = Function('"use strict"; return (' + str + ')')();
+      return Number.isFinite(res) ? String(Math.round(res * 1e8) / 1e8) : "Error";
+    } catch { return "Error"; }
+  }
+  function handleKey(k) {
+    if (k === 'C') expr = "";
+    else if (k === 'DEL') expr = expr.slice(0, -1);
+    else if (k === '=') expr = expr ? safeCompute(expr) : "";
+    else { if (expr === "Error") expr = ""; expr += k; }
+    disp.textContent = expr || "0";
+  }
+  calc.querySelectorAll('.fa-w7k').forEach(btn => btn.addEventListener('click', () => handleKey(btn.dataset.k)));
+  calc.addEventListener('keydown', e => {
+    if (/^[0-9+\-*/.]$/.test(e.key)) { e.preventDefault(); handleKey(e.key); }
+    else if (e.key === 'Enter') { e.preventDefault(); handleKey('='); }
+    else if (e.key === 'Backspace') { e.preventDefault(); handleKey('DEL'); }
+    else if (e.key === 'Escape') { e.preventDefault(); handleKey('C'); }
+  });
+})();
+</script>
+]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+              <div class='widget-content'><data:content/></div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='HTML6' locked='false' title='Stamps &amp; GIFs' type='HTML'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[
+<!-- GIFs IMPARES (Derecha: gif_1, gif_3) -->
+<div class="fa-gif-stack">
+  <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/gif_1.gif" alt="GIF derecho 1" class="fa-gif-item" loading="lazy"/>
+  <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/gif_3.gif" alt="GIF derecho 3" class="fa-gif-item" loading="lazy"/>
+</div>
+]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+              <div class='widget-content'><data:content/></div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

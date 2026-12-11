@@ -1,0 +1,173 @@
+:root {
+  --fa-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --fa-glass-tint: rgba(175, 224, 248, 0.30);
+  --fa-glass-edge: rgba(255, 255, 255, 0.85);
+  --fa-glass-dark: rgba(14, 48, 76, 0.58);
+  --fa-inner-bg: rgba(255, 255, 255, 0.66);
+  --fa-inner-border: rgba(120, 170, 205, 0.72);
+  --fa-text: #0f2638;
+  --fa-green-accent: #1d9e40;
+  --fa-blue-accent: #1469b8;
+}
+
+/*=============================== Fondo ===============================*/
+body {
+  font-family: var(--fa-font) !important;
+  color: var(--fa-text);
+  background-color: #1c8fd9;
+  background-image: url('assets/fondo.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  margin: 0;
+  padding: 0;
+}
+
+.content-outer,
+.main-outer,
+.region-inner {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/*=============================== Cabecera ===============================*/
+.header-outer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(205, 236, 252, 0.40) 48%,
+    rgba(145, 208, 242, 0.36) 52%,
+    rgba(215, 244, 255, 0.52) 100%
+  ) !important;
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid var(--fa-glass-dark) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 8px 24px rgba(0, 35, 65, 0.28),
+    inset 0 1px 0 var(--fa-glass-edge),
+    inset 0 0 16px rgba(255, 255, 255, 0.35) !important;
+  margin: 14px auto !important;
+  padding: 12px 20px !important;
+}
+
+.Header h1,
+.Header h1 a {
+  font-family: var(--fa-font) !important;
+  font-weight: 600 !important;
+  color: #092a44 !important;
+  text-shadow: 0 0 10px #ffffff, 0 0 16px rgba(255, 255, 255, 0.95);
+  letter-spacing: -0.3px;
+}
+
+.Header .description {
+  color: #103f5e !important;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.95);
+  font-size: 13px !important;
+}
+
+/*=============================== Ventanas FA ===============================*/
+.post-outer,
+.sidebar .widget {
+  position: relative;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.06) 36%,
+      rgba(255, 255, 255, 0.26) 64%,
+      rgba(255, 255, 255, 0.08) 100%
+    ),
+    var(--fa-glass-tint) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--fa-glass-dark) !important;
+  border-radius: 8px !important;
+  padding: 6px 8px 8px 8px !important;
+  margin-bottom: 18px !important;
+  box-shadow:
+    0 10px 26px rgba(0, 30, 60, 0.30),
+    inset 0 1px 0 var(--fa-glass-edge),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32) !important;
+}
+
+/* Espacio superior de barra de título para las entradas del blog */
+.post-outer {
+  padding-top: 28px !important;
+}
+
+/* Botones reales estilo FA en SVG*/
+.sidebar .widget::after,
+.post-outer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 7px;
+  width: 99px;
+  height: 20px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 99px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='99' height='20' viewBox='0 0 99 20'%3E%3Cdefs%3E%3ClinearGradient id='gBtn' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.62'/%3E%3Cstop offset='48%25' stop-color='%23d8eefc' stop-opacity='0.34'/%3E%3Cstop offset='52%25' stop-color='%238bc2e6' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23c6e8fa' stop-opacity='0.44'/%3E%3C/linearGradient%3E%3ClinearGradient id='gClose' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f6aba0'/%3E%3Cstop offset='48%25' stop-color='%23e26656'/%3E%3Cstop offset='52%25' stop-color='%23c32b1c'/%3E%3Cstop offset='100%25' stop-color='%23de5544'/%3E%3C/linearGradient%3E%3CclipPath id='winBtns'%3E%3Cpath d='M0.5,0 H98.5 V16 A3.5,3.5 0 0 1 95,19.5 H4 A3.5,3.5 0 0 1 0.5,16 Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23winBtns)'%3E%3Crect x='0' y='0' width='55' height='20' fill='url(%23gBtn)'/%3E%3Crect x='55' y='0' width='44' height='20' fill='url(%23gClose)'/%3E%3Cline x1='27.5' y1='0' x2='27.5' y2='20' stroke='%231b405c' stroke-opacity='0.52' stroke-width='1'/%3E%3Cline x1='28.5' y1='0' x2='28.5' y2='20' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1'/%3E%3Cline x1='55' y1='0' x2='55' y2='20' stroke='%234d1a14' stroke-opacity='0.55' stroke-width='1'/%3E%3Cline x1='56' y1='0' x2='56' y2='20' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1'/%3E%3C/g%3E%3Cpath d='M0.5,0 V16 A3.5,3.5 0 0 0 4,19.5 H95 A3.5,3.5 0 0 0 98.5,16 V0' fill='none' stroke='%23163b57' stroke-opacity='0.65' stroke-width='1'/%3E%3Cpath d='M1.5,0 V15.8 A2.5,2.5 0 0 0 4,18.5 H95 A2.5,2.5 0 0 0 97.5,15.8 V0' fill='none' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='0.8'/%3E%3Crect x='9.5' y='11.5' width='9' height='2.6' rx='0.5' fill='%23ffffff' stroke='%23173c57' stroke-width='0.8'/%3E%3Crect x='36.5' y='5.5' width='10' height='8.5' rx='0.6' fill='none' stroke='%23173c57' stroke-width='2.4'/%3E%3Crect x='36.5' y='5.5' width='10' height='8.5' rx='0.6' fill='none' stroke='%23ffffff' stroke-width='1.3'/%3E%3Crect x='36.5' y='5.5' width='10' height='2.4' fill='%23ffffff' stroke='%23173c57' stroke-width='0.6'/%3E%3Cpath d='M72.5,5.8 L81.5,14.2 M81.5,5.8 L72.5,14.2' stroke='%2359120b' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M72.5,5.8 L81.5,14.2 M81.5,5.8 L72.5,14.2' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Barra de título de cada widget */
+.sidebar .widget h2 {
+  font-family: var(--fa-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #0b2438 !important;
+  text-shadow: 0 0 6px #ffffff, 0 0 10px #ffffff;
+  margin: 0 106px 7px 4px !important;
+  padding: 2px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Panel interior translúcido dentro del marco de cristal */
+.sidebar .widget .widget-content,
+.post {
+  background: var(--fa-inner-bg) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--fa-inner-border) !important;
+  border-radius: 4px !important;
+  padding: 10px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 50, 90, 0.08), 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.post-title,
+.post-title a {
+  font-family: var(--fa-font) !important;
+  color: #0a4a7d !important;
+  font-weight: 600 !important;
+}
+
+a {
+  color: var(--fa-blue-accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--fa-green-accent);
+  text-decoration: underline;
+}
+
+/* Scrollbar estilo Windows 7 */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track {
+  background: rgba(230, 245, 255, 0.55);
+  border-left: 1px solid #b5d2e6;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #e7f4fc 0%, #c1e0f4 50%, #a3cfe9 51%, #d6ecfa 100%);
+  border: 1px solid #7aa6c4;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #d7f5e1 0%, #9ce8b6 50%, #74d996 51%, #b8f2cb 100%);
+  border-color: #22a847;
+}

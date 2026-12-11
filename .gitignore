@@ -1,0 +1,10 @@
+# Archivos locales de referencia y duplicados en la raíz (conservando assets/)
+/*.desktop
+/Fondo.jpg
+/Forma de ventanas.jpg
+/Iconos.jpg
+/usuario.gif
+/invitación_redes.gif
+/gif_*.gif
+.DS_Store
+Thumbs.db

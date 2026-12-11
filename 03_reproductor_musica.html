@@ -1,0 +1,235 @@
+<!-- ==========================================================================
+     GADGET: REPRODUCTOR DE MÚSICA (Estilo Windows Media Player Aero)
+     Pegar en: Diseño -> Barra lateral -> Añadir un gadget -> HTML/JavaScript
+     Incluye las 9 canciones de The City Reviewer - BLUR (Archive.org)
+     ========================================================================== -->
+<div class="fa-wmp" role="region" aria-label="Reproductor de música">
+  <div class="fa-wmp-screen">
+    <div class="fa-wmp-vis" aria-hidden="true">♫</div>
+    <div class="fa-wmp-meta">
+      <div class="fa-wmp-title" id="fa-wmp-title">Cargando pista...</div>
+      <div class="fa-wmp-time" id="fa-wmp-time">00:00 / 00:00</div>
+    </div>
+  </div>
+
+  <input type="range" id="fa-wmp-seek" class="fa-wmp-seek" value="0" min="0" max="100" aria-label="Progreso">
+
+  <div class="fa-wmp-controls">
+    <button type="button" class="fa-wmp-btn" id="fa-wmp-prev" aria-label="Anterior">⏮</button>
+    <button type="button" class="fa-wmp-btn fa-wmp-play" id="fa-wmp-play" aria-label="Reproducir o pausar">▶</button>
+    <button type="button" class="fa-wmp-btn" id="fa-wmp-next" aria-label="Siguiente">⏭</button>
+    <input type="range" id="fa-wmp-vol" class="fa-wmp-vol" min="0" max="1" step="0.05" value="0.7" aria-label="Volumen">
+  </div>
+
+  <ul class="fa-wmp-list" id="fa-wmp-list" aria-label="Lista de reproducción"></ul>
+
+  <!-- EDITAR AQUÍ: Texto o enlace inferior del reproductor -->
+  <a href="https://frutigeraeroarchive.org/music_players/local" target="_blank" rel="noopener" class="fa-wmp-archive-link">
+    Abrir reproductor de Frutiger Aero Archive ↗
+  </a>
+
+  <audio id="fa-wmp-audio" preload="metadata"></audio>
+</div>
+
+<style>
+.fa-wmp {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(180deg, rgba(232, 245, 252, 0.72) 0%, rgba(198, 227, 245, 0.62) 48%, rgba(174, 212, 236, 0.58) 52%, rgba(216, 238, 251, 0.68) 100%);
+  border: 1px solid rgba(108, 158, 194, 0.85);
+  border-radius: 7px;
+  padding: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 8px rgba(0, 45, 85, 0.16);
+}
+.fa-wmp-screen {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(180deg, rgba(7, 34, 56, 0.92) 0%, rgba(13, 62, 97, 0.9) 55%, rgba(9, 44, 71, 0.92) 100%);
+  border: 1px solid #4c89b5;
+  border-radius: 5px;
+  padding: 7px 9px;
+  color: #d8f3ff;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.fa-wmp-vis {
+  width: 30px; height: 30px; flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 30% 25%, #b8f7ff, #1ca3ec 55%, #0c5280 100%);
+  color: #ffffff;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+}
+.fa-wmp-vis.is-playing { animation: fa-wmp-pulse 1.5s infinite ease-in-out; }
+@keyframes fa-wmp-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.fa-wmp-meta { overflow: hidden; flex: 1; }
+.fa-wmp-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fa-wmp-time { font-size: 11px; color: #7dd3fc; margin-top: 2px; }
+.fa-wmp-seek { width: 100%; margin: 7px 0; accent-color: #1692d6; cursor: pointer; }
+.fa-wmp-controls { display: flex; align-items: center; gap: 5px; }
+.fa-wmp-btn {
+  font-family: 'Segoe UI', sans-serif;
+  border: 1px solid #3c78a3;
+  border-radius: 14px;
+  padding: 4px 9px;
+  color: #0b2d48;
+  font-size: 12px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #d4ecfa 49%, #aad6f2 51%, #e1f2fc 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.fa-wmp-btn:hover { filter: brightness(1.06); }
+.fa-wmp-play {
+  padding: 5px 14px;
+  color: #ffffff;
+  border-color: #0f568c;
+  background: linear-gradient(180deg, #8be0ff 0%, #1c8fe0 49%, #0d68b5 51%, #2ea3f2 100%);
+}
+.fa-wmp-vol { width: 58px; margin-left: auto; accent-color: #1692d6; cursor: pointer; }
+.fa-wmp-list {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 4px;
+  max-height: 118px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(130, 178, 212, 0.75);
+  border-radius: 4px;
+}
+.fa-wmp-list li {
+  font-size: 11.5px;
+  color: #10324c;
+  padding: 4px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fa-wmp-list li:hover {
+  background: rgba(186, 230, 253, 0.65);
+}
+.fa-wmp-list li.is-active {
+  background: linear-gradient(180deg, rgba(134, 239, 172, 0.72), rgba(34, 197, 94, 0.62));
+  color: #063318;
+  font-weight: 600;
+}
+.fa-wmp-archive-link {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0d5085 !important;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(150, 195, 224, 0.85);
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+.fa-wmp-archive-link:hover { background: rgba(255, 255, 255, 0.85); }
+</style>
+
+<script>
+(function() {
+  /* EDITAR AQUÍ: Puedes cambiar los títulos o agregar/quitar canciones */
+  const TRACKS = [
+    {
+      title: "01. Computadoras — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2003%20Computadoras.mp3"
+    },
+    {
+      title: "02. Games — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2004%20Games.mp3"
+    },
+    {
+      title: "03. Games Ⅱ — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2005%20Games%E2%85%A1.mp3"
+    },
+    {
+      title: "04. Fruits Ⅱ — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2006%20Fruits%E2%85%A1.mp3"
+    },
+    {
+      title: "05. LG — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2008%20LG.mp3"
+    },
+    {
+      title: "06. Local forecast 2005 — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2010%20Local%20forecast%202005.mp3"
+    },
+    {
+      title: "07. JUICE — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2012%20JUICE.mp3"
+    },
+    {
+      title: "08. Mío — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2013%20M%C3%ADo.mp3"
+    },
+    {
+      title: "09. Nieve sabor limón — The City Reviewer",
+      url: "https://archive.org/download/blur-pdkx6y/The%20City%20Reviewer%20-%20BLUR%20-%2014%20Nieve%20sabor%20lim%C3%B3n.mp3"
+    }
+  ];
+
+  let idx = 0;
+  const audio = document.getElementById('fa-wmp-audio');
+  const titleEl = document.getElementById('fa-wmp-title');
+  const timeEl = document.getElementById('fa-wmp-time');
+  const seek = document.getElementById('fa-wmp-seek');
+  const playBtn = document.getElementById('fa-wmp-play');
+  const vis = document.querySelector('.fa-wmp-vis');
+  const listEl = document.getElementById('fa-wmp-list');
+
+  const fmt = s => isNaN(s) ? "00:00" : String(Math.floor(s / 60)).padStart(2, '0') + ":" + String(Math.floor(s % 60)).padStart(2, '0');
+
+  function renderList() {
+    listEl.innerHTML = "";
+    TRACKS.forEach((t, i) => {
+      const li = document.createElement('li');
+      li.textContent = t.title;
+      if (i === idx) li.classList.add('is-active');
+      li.addEventListener('click', () => {
+        load(i);
+        playTrack();
+      });
+      listEl.appendChild(li);
+    });
+  }
+
+  function load(i) {
+    idx = (i + TRACKS.length) % TRACKS.length;
+    audio.src = TRACKS[idx].url;
+    titleEl.textContent = TRACKS[idx].title;
+    seek.value = 0;
+    timeEl.textContent = "00:00 / 00:00";
+    renderList();
+  }
+
+  function playTrack() {
+    audio.play().then(() => {
+      playBtn.textContent = "⏸";
+      vis.classList.add('is-playing');
+    }).catch(() => {});
+  }
+
+  function pauseTrack() {
+    audio.pause();
+    playBtn.textContent = "▶";
+    vis.classList.remove('is-playing');
+  }
+
+  playBtn.addEventListener('click', () => audio.paused ? playTrack() : pauseTrack());
+  document.getElementById('fa-wmp-prev').addEventListener('click', () => { load(idx - 1); playTrack(); });
+  document.getElementById('fa-wmp-next').addEventListener('click', () => { load(idx + 1); playTrack(); });
+  document.getElementById('fa-wmp-vol').addEventListener('input', e => audio.volume = e.target.value);
+  seek.addEventListener('input', e => { if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration; });
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+    timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+  });
+  audio.addEventListener('ended', () => { load(idx + 1); playTrack(); });
+
+  audio.volume = 0.7;
+  load(0);
+})();
+</script>

@@ -1,0 +1,30 @@
+<!-- ==========================================================================
+     GADGET: GIFS LADO DERECHO (Impares: gif_1.gif, gif_3.gif)
+     Pegar en: Diseño -> Barra lateral DERECHA -> Añadir un gadget -> HTML/JavaScript
+     ========================================================================== -->
+<div class="fa-gif-stack">
+  <!-- EDITAR AQUÍ: GIFs impares en la barra derecha -->
+  <img src="assets/gif_1.gif" alt="GIF derecho 1" class="fa-gif-item" loading="lazy">
+  <img src="assets/gif_3.gif" alt="GIF derecho 3" class="fa-gif-item" loading="lazy">
+</div>
+
+<style>
+.fa-gif-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.fa-gif-item {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  border: 1px solid rgba(142, 180, 207, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 45, 85, 0.18);
+  transition: transform 0.2s ease;
+}
+.fa-gif-item:hover {
+  transform: scale(1.03);
+}
+</style>

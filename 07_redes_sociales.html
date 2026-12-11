@@ -1,0 +1,88 @@
+<!-- ==========================================================================
+     GADGET: REDES SOCIALES (invitación_redes.gif + Instagram, Facebook, TikTok)
+     Pegar en: Diseño -> Barra lateral -> Añadir un gadget -> HTML/JavaScript
+     ========================================================================== -->
+<div class="fa-social-widget">
+  <!-- EDITAR AQUÍ: Imagen de invitación a redes -->
+  <img src="assets/invitacion_redes.gif" alt="Redes Sociales" class="fa-social-banner" loading="lazy">
+
+  <!-- EDITAR AQUÍ: Tus enlaces de Instagram, Facebook y TikTok (en una sola línea) -->
+  <nav class="fa-social-orbs" aria-label="Redes sociales">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z"/></svg>
+    </a>
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="TikTok" title="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15 2.5h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V10a5.7 5.7 0 0 0-.9-.1A5.8 5.8 0 1 0 15 15.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-2.7-1.6z"/></svg>
+    </a>
+  </nav>
+</div>
+
+<style>
+.fa-social-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.fa-social-banner {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  border: 1px solid rgba(142, 180, 207, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 45, 85, 0.16);
+}
+.fa-social-orbs {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.fa-sorb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  box-shadow: 0 3px 8px rgba(0, 40, 75, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  transition: transform 0.2s ease, filter 0.2s ease;
+  overflow: hidden;
+}
+.fa-sorb-green {
+  border: 1px solid #15803d;
+  background: linear-gradient(180deg, #bbf7d0 0%, #22c55e 45%, #15803d 55%, #16a34a 100%);
+}
+.fa-sorb-blue {
+  border: 1px solid #0e5a96;
+  background: linear-gradient(180deg, #bae6fd 0%, #0ea5e9 45%, #0369a1 55%, #0284c7 100%);
+}
+.fa-sorb::before {
+  content: "";
+  position: absolute;
+  top: 2px; left: 16%; width: 68%; height: 42%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.12));
+  pointer-events: none;
+}
+.fa-sorb svg {
+  width: 19px; height: 19px;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 1px 1px rgba(0, 30, 55, 0.45));
+}
+.fa-sorb:hover {
+  transform: translateY(-2px) scale(1.08);
+  filter: brightness(1.08);
+}
+</style>
