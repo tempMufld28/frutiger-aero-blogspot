@@ -216,6 +216,13 @@ body {
   border-radius: 8px;
 }
 
+/* Ocultar "Suscribirse a: Entradas (Atom)" */
+.blog-feeds,
+.feed-links,
+.post-feeds {
+  display: none !important;
+}
+
 a {
   color: var(--fa-blue-accent);
   text-decoration: none;
@@ -285,15 +292,21 @@ a:hover {
 .fa-wmp-controls { display: flex; align-items: center; gap: 5px; }
 .fa-wmp-btn {
   font-family: var(--fa-font); border: 1px solid #3c78a3; border-radius: 14px;
-  padding: 4px 9px; color: #0b2d48; font-size: 12px; cursor: pointer;
+  width: 32px; height: 28px; padding: 0; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #0b2d48; cursor: pointer;
   background: linear-gradient(180deg, #ffffff 0%, #d4ecfa 49%, #aad6f2 51%, #e1f2fc 100%);
   box-shadow: inset 0 1px 0 #ffffff, 0 1px 3px rgba(0, 0, 0, 0.14);
 }
+.fa-wmp-btn svg { width: 13px; height: 13px; display: block; pointer-events: none; }
 .fa-wmp-btn:hover { filter: brightness(1.06); }
 .fa-wmp-play {
-  padding: 5px 14px; color: #ffffff; border-color: #0f568c;
+  width: 40px; height: 28px; color: #ffffff; border-color: #0f568c;
   background: linear-gradient(180deg, #8be0ff 0%, #1c8fe0 49%, #0d68b5 51%, #2ea3f2 100%);
 }
+.fa-wmp-play .fa-icon-pause { display: none; }
+.fa-wmp-play.is-playing .fa-icon-play { display: none; }
+.fa-wmp-play.is-playing .fa-icon-pause { display: block; }
 .fa-wmp-vol { width: 58px; margin-left: auto; accent-color: #1692d6; cursor: pointer; }
 .fa-wmp-list {
   list-style: none; margin: 8px 0 0 0; padding: 4px; max-height: 118px; overflow-y: auto;
@@ -437,10 +450,8 @@ body#layout .main-outer { width: 50%; }
     <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/usuario.gif" alt="Avatar de usuario" class="fa-user-avatar"/>
   </div>
   <div class="fa-user-meta">
-    <!-- EDITAR AQUÍ: Nombre de usuario -->
-    <div class="fa-user-name">Mi Espacio Aero</div>
-    <!-- EDITAR AQUÍ: Descripción o biografía -->
-    <div class="fa-user-bio">Bienvenido a mi rincón digital estilo 2008. Música, GIFs y buena vibra.</div>
+    <!-- EDITAR AQUÍ: Texto del perfil -->
+    <div class="fa-user-bio">Bienvenido a mi rincón digital. 2008</div>
   </div>
 </div>
 ]]></b:widget-setting>
@@ -464,9 +475,16 @@ body#layout .main-outer { width: 50%; }
   </div>
   <input type="range" id="fa-wmp-seek" class="fa-wmp-seek" value="0" min="0" max="100" aria-label="Progreso"/>
   <div class="fa-wmp-controls">
-    <button type="button" class="fa-wmp-btn" id="fa-wmp-prev" aria-label="Anterior">⏮</button>
-    <button type="button" class="fa-wmp-btn fa-wmp-play" id="fa-wmp-play" aria-label="Reproducir o pausar">▶</button>
-    <button type="button" class="fa-wmp-btn" id="fa-wmp-next" aria-label="Siguiente">⏭</button>
+    <button type="button" class="fa-wmp-btn" id="fa-wmp-prev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+    </button>
+    <button type="button" class="fa-wmp-btn fa-wmp-play" id="fa-wmp-play" aria-label="Reproducir o pausar">
+      <svg class="fa-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="fa-icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <button type="button" class="fa-wmp-btn" id="fa-wmp-next" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+    </button>
     <input type="range" id="fa-wmp-vol" class="fa-wmp-vol" min="0" max="1" step="0.05" value="0.7" aria-label="Volumen"/>
   </div>
   <ul class="fa-wmp-list" id="fa-wmp-list" aria-label="Lista de reproducción"></ul>
@@ -509,6 +527,11 @@ body#layout .main-outer { width: 50%; }
       listEl.appendChild(li);
     });
   }
+  function setPlayingUI(isPlaying) {
+    playBtn.classList.toggle('is-playing', isPlaying);
+    vis.classList.toggle('is-playing', isPlaying);
+    playBtn.setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
+  }
   function load(i) {
     idx = (i + TRACKS.length) % TRACKS.length;
     audio.src = TRACKS[idx].url;
@@ -517,8 +540,14 @@ body#layout .main-outer { width: 50%; }
     timeEl.textContent = "00:00 / 00:00";
     renderList();
   }
-  function playTrack() { audio.play().then(() => { playBtn.textContent = "⏸"; vis.classList.add('is-playing'); }).catch(() => {}); }
-  function pauseTrack() { audio.pause(); playBtn.textContent = "▶"; vis.classList.remove('is-playing'); }
+  function playTrack() {
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(() => setPlayingUI(false));
+  }
+  function pauseTrack() { audio.pause(); }
+  audio.addEventListener('play', () => setPlayingUI(true));
+  audio.addEventListener('pause', () => setPlayingUI(false));
+  audio.addEventListener('error', () => setPlayingUI(false));
   playBtn.addEventListener('click', () => audio.paused ? playTrack() : pauseTrack());
   document.getElementById('fa-wmp-prev').addEventListener('click', () => { load(idx - 1); playTrack(); });
   document.getElementById('fa-wmp-next').addEventListener('click', () => { load(idx + 1); playTrack(); });

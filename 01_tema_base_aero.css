@@ -156,6 +156,13 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Ocultar "Suscribirse a: Entradas (Atom)" */
+.blog-feeds,
+.feed-links,
+.post-feeds {
+  display: none !important;
+}
+
 /* Scrollbar estilo Windows 7 */
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track {
