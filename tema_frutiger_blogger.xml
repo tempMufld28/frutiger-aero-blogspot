@@ -895,7 +895,7 @@ body#layout .main-outer { width: 50%; }
   const PROFILES = {
     ig: { cls: 'is-ig', name: 'Instagram', handle: '@tdm.amy832', url: 'https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==', avatar: 'https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/avatar_ig.jpg', desc: 'Fotos, historias y momentos en mi perfil de Instagram.' },
     fb: { cls: 'is-fb', name: 'Facebook', handle: 'Perfil de Facebook', url: 'https://www.facebook.com/share/1EQHTD9nuo/', avatar: 'https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/avatar_fb.jpg', desc: 'Publicaciones, memes y contacto directo en Facebook.' },
-    tt: { cls: 'is-tt', name: 'TikTok', handle: '@tempmuf', url: 'https://www.tiktok.com/@tempmuf?is_from_webapp=1&sender_device=pc', desc: 'Videos cortos, clips y contenido en TikTok.' },
+    tt: { cls: 'is-tt', name: 'TikTok', handle: '@tempmuf', url: 'https://www.tiktok.com/@tempmuf?is_from_webapp=1&sender_device=pc', avatar: 'https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/avatar_tktk.jpg', desc: 'Videos cortos, clips y contenido en TikTok.' },
     gh: { cls: 'is-gh', name: 'GitHub', handle: '@tempMufld28', url: 'https://github.com/tempMufld28', desc: 'Cargando perfil en vivo desde GitHub...', live: true }
   };
   let ghCache = null;
