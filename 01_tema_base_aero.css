@@ -163,6 +163,85 @@ a:hover {
   display: none !important;
 }
 
+/* Controles interactivos de ventana Windows 7 */
+.sidebar .widget.fa-win-ready::after { display: none; }
+.sidebar .widget.fa-win-ready h2 { cursor: default; user-select: none; }
+.fa-win-controls {
+  position: absolute;
+  top: 0;
+  right: 7px;
+  width: 99px;
+  height: 20px;
+  display: flex;
+  border: 1px solid rgba(22, 59, 87, 0.65);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  z-index: 6;
+}
+.fa-win-btn {
+  border: none; padding: 0; margin: 0; height: 100%;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(216,238,252,0.34) 48%, rgba(139,194,230,0.28) 52%, rgba(198,232,250,0.44) 100%);
+  transition: filter 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.fa-win-btn svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.fa-win-min { width: 27px; border-right: 1px solid rgba(27, 64, 92, 0.52); }
+.fa-win-max { width: 28px; border-right: 1px solid rgba(77, 26, 20, 0.55); box-shadow: inset 1px 0 0 rgba(255,255,255,0.45); }
+.fa-win-close {
+  width: 44px;
+  background: linear-gradient(180deg, #f6aba0 0%, #e26656 48%, #c32b1c 52%, #de5544 100%);
+  box-shadow: inset 1px 0 0 rgba(255,255,255,0.38);
+}
+.fa-win-min:hover,
+.fa-win-max:hover {
+  background: linear-gradient(180deg, rgba(230,248,255,0.92) 0%, rgba(135,214,252,0.72) 48%, rgba(58,166,232,0.68) 52%, rgba(162,230,255,0.85) 100%);
+  box-shadow: inset 0 0 6px rgba(255,255,255,0.85);
+}
+.fa-win-close:hover {
+  background: linear-gradient(180deg, #ffc2b8 0%, #f55c49 48%, #d61c0d 52%, #f45e4c 100%);
+  box-shadow: inset 0 0 6px rgba(255,210,190,0.85);
+}
+.fa-win-max .fa-icon-restore { display: none; }
+.sidebar .widget.fa-maximized .fa-win-max .fa-icon-max { display: none; }
+.sidebar .widget.fa-maximized .fa-win-max .fa-icon-restore { display: block; }
+.sidebar .widget.fa-minimized { padding-bottom: 4px !important; }
+.sidebar .widget.fa-minimized h2 { margin-bottom: 0 !important; }
+.sidebar .widget.fa-minimized .widget-content { display: none !important; }
+.sidebar .widget.fa-closed { display: none !important; }
+.sidebar .widget.fa-maximized {
+  position: fixed !important; inset: 28px !important; z-index: 10000 !important;
+  margin: 0 !important; width: auto !important; height: auto !important; max-width: none !important;
+  display: flex !important; flex-direction: column !important;
+  box-shadow: 0 18px 50px rgba(0, 22, 48, 0.55), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+}
+.sidebar .widget.fa-maximized .widget-content { flex: 1 1 auto; overflow: auto !important; }
+@media (max-width: 640px) { .sidebar .widget.fa-maximized { inset: 12px !important; } }
+.fa-win-backdrop {
+  position: fixed; inset: 0; background: rgba(6, 30, 52, 0.36);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 9998; display: none;
+}
+.fa-win-backdrop.is-open { display: block; }
+.fa-win-placeholder { visibility: hidden; pointer-events: none; }
+.fa-taskbar {
+  position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 9990;
+  display: none; flex-wrap: wrap; justify-content: center; gap: 6px;
+  max-width: calc(100vw - 24px); padding: 6px 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(165,218,248,0.48) 50%, rgba(115,186,232,0.52) 100%);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(14, 48, 76, 0.65); border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(0, 28, 55, 0.35), inset 0 1px 0 rgba(255,255,255,0.85);
+}
+.fa-taskbar.has-items { display: flex; }
+.fa-taskbar-btn {
+  font-family: var(--fa-font); font-size: 11.5px; font-weight: 600; color: #0b2c46;
+  padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(40, 102, 148, 0.72);
+  background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(212,238,252,0.75) 50%, rgba(178,220,245,0.75) 100%);
+  cursor: pointer; box-shadow: inset 0 1px 0 #ffffff;
+}
+.fa-taskbar-btn:hover { filter: brightness(1.06); }
+
 /* Scrollbar estilo Windows 7 */
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track {
