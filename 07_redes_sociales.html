@@ -1,45 +1,50 @@
 <!-- ==========================================================================
-     GADGET: REDES SOCIALES (invitación_redes.gif + Instagram, Facebook, TikTok, GitHub)
+     GADGET: REDES SOCIALES (Opción A: Vista previa interactiva + GitHub en vivo)
      Pegar en: Diseño -> Barra lateral -> Añadir un gadget -> HTML/JavaScript
      ========================================================================== -->
 <div class="fa-social-widget">
-  <!-- EDITAR AQUÍ: Imagen de invitación a redes -->
-  <img src="assets/invitacion_redes.gif" alt="Redes Sociales" class="fa-social-banner" loading="lazy">
+  <div class="fa-social-left">
+    <!-- EDITAR AQUÍ: Imagen de invitación a redes -->
+    <img src="assets/invitacion_redes.gif" alt="Redes Sociales" class="fa-social-banner" loading="lazy">
 
-  <!-- EDITAR AQUÍ: Enlaces de redes sociales (en barra: 1 línea; maximizado: icono + URL + Copiar) -->
-  <nav class="fa-social-orbs" aria-label="Redes sociales">
-    <div class="fa-social-row">
-      <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="Instagram" title="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-social-url">https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==</a>
-      <button type="button" class="fa-copy-btn" data-copy="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==">Copiar</button>
-    </div>
+    <!-- EDITAR AQUÍ: Enlaces de redes sociales (en barra: 1 línea; maximizado: lista + vista previa) -->
+    <nav class="fa-social-orbs" aria-label="Redes sociales">
+      <div class="fa-social-row is-selected" data-net="ig">
+        <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-social-url">https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==</a>
+        <button type="button" class="fa-copy-btn" data-copy="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==">Copiar</button>
+      </div>
 
-    <div class="fa-social-row">
-      <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="Facebook" title="Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z"/></svg>
-      </a>
-      <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-social-url">https://www.facebook.com/share/1EQHTD9nuo/</a>
-      <button type="button" class="fa-copy-btn" data-copy="https://www.facebook.com/share/1EQHTD9nuo/">Copiar</button>
-    </div>
+      <div class="fa-social-row" data-net="fb">
+        <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-social-url">https://www.facebook.com/share/1EQHTD9nuo/</a>
+        <button type="button" class="fa-copy-btn" data-copy="https://www.facebook.com/share/1EQHTD9nuo/">Copiar</button>
+      </div>
 
-    <div class="fa-social-row">
-      <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="TikTok" title="TikTok">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15 2.5h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V10a5.7 5.7 0 0 0-.9-.1A5.8 5.8 0 1 0 15 15.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-2.7-1.6z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-social-url">https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc</a>
-      <button type="button" class="fa-copy-btn" data-copy="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc">Copiar</button>
-    </div>
+      <div class="fa-social-row" data-net="tt">
+        <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15 2.5h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V10a5.7 5.7 0 0 0-.9-.1A5.8 5.8 0 1 0 15 15.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-2.7-1.6z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-social-url">https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc</a>
+        <button type="button" class="fa-copy-btn" data-copy="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc">Copiar</button>
+      </div>
 
-    <div class="fa-social-row">
-      <a href="https://github.com/tempMufld28" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="GitHub" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
-      </a>
-      <a href="https://github.com/tempMufld28" target="_blank" rel="noopener" class="fa-social-url">https://github.com/tempMufld28</a>
-      <button type="button" class="fa-copy-btn" data-copy="https://github.com/tempMufld28">Copiar</button>
-    </div>
-  </nav>
+      <div class="fa-social-row" data-net="gh">
+        <a href="https://github.com/tempMufld28" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        </a>
+        <a href="https://github.com/tempMufld28" target="_blank" rel="noopener" class="fa-social-url">https://github.com/tempMufld28</a>
+        <button type="button" class="fa-copy-btn" data-copy="https://github.com/tempMufld28">Copiar</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Panel derecho de vista previa (solo visible al maximizar) -->
+  <div class="fa-social-preview" id="fa-social-preview" aria-live="polite"></div>
 </div>
 
 <style>
@@ -48,6 +53,13 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
+}
+.fa-social-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
 }
 .fa-social-banner {
   display: block;
@@ -67,7 +79,8 @@
 }
 .fa-social-row { display: flex; align-items: center; }
 .fa-social-url,
-.fa-copy-btn { display: none; }
+.fa-copy-btn,
+.fa-social-preview { display: none; }
 .fa-sorb {
   position: relative;
   width: 38px;
@@ -111,26 +124,143 @@
 
 <script>
 (function() {
-  document.querySelectorAll('.fa-copy-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const text = btn.dataset.copy;
-      const done = () => {
-        btn.textContent = '¡Copiado!';
-        btn.classList.add('is-copied');
-        setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('is-copied'); }, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => {});
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        done();
+  const previewEl = document.getElementById('fa-social-preview');
+  const rows = document.querySelectorAll('.fa-social-row');
+
+  const PROFILES = {
+    ig: {
+      cls: 'is-ig',
+      name: 'Instagram',
+      handle: '@tdm.amy832',
+      url: 'https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==',
+      desc: 'Fotos, historias y momentos en mi perfil de Instagram.'
+    },
+    fb: {
+      cls: 'is-fb',
+      name: 'Facebook',
+      handle: 'Perfil de Facebook',
+      url: 'https://www.facebook.com/share/1EQHTD9nuo/',
+      desc: 'Publicaciones, memes y contacto directo en Facebook.'
+    },
+    tt: {
+      cls: 'is-tt',
+      name: 'TikTok',
+      handle: '@tempmuf',
+      url: 'https://www.tiktok.com/@tempmuf?is_from_webapp=1&sender_device=pc',
+      desc: 'Videos cortos, clips y contenido en TikTok.'
+    },
+    gh: {
+      cls: 'is-gh',
+      name: 'GitHub',
+      handle: '@tempMufld28',
+      url: 'https://github.com/tempMufld28',
+      desc: 'Cargando perfil en vivo desde GitHub...',
+      live: true
+    }
+  };
+
+  let ghCache = null;
+
+  function copyText(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const orig = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      btn.classList.add('is-copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('is-copied'); }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  function renderPreview(key) {
+    const p = PROFILES[key];
+    if (!p || !previewEl) return;
+    const row = document.querySelector('.fa-social-row[data-net="' + key + '"]');
+    const iconSvg = row ? row.querySelector('.fa-sorb svg').outerHTML : '';
+
+    previewEl.className = 'fa-social-preview ' + p.cls;
+
+    let avatarHtml = '<div class="fa-sp-avatar">' + iconSvg + '</div>';
+    let descText = p.desc;
+    let statsHtml = '';
+    let reposHtml = '';
+
+    if (key === 'gh' && ghCache) {
+      if (ghCache.user && ghCache.user.avatar_url) {
+        avatarHtml = '<img class="fa-sp-avatar" src="' + ghCache.user.avatar_url + '" alt="GitHub avatar">';
       }
+      descText = (ghCache.user && ghCache.user.bio) ? ghCache.user.bio : 'Proyectos y código público en GitHub.';
+      if (ghCache.user) {
+        statsHtml =
+          '<div class="fa-sp-stats">' +
+            '<span class="fa-sp-pill">' + ghCache.user.public_repos + ' repositorios</span>' +
+            '<span class="fa-sp-pill">' + ghCache.user.followers + ' seguidores</span>' +
+          '</div>';
+      }
+      if (ghCache.repos && ghCache.repos.length) {
+        reposHtml = '<ul class="fa-sp-repos">' + ghCache.repos.map(r =>
+          '<li><a href="' + r.html_url + '" target="_blank" rel="noopener">📁 ' + r.name + (r.language ? ' · ' + r.language : '') + ' ↗</a></li>'
+        ).join('') + '</ul>';
+      }
+    }
+
+    previewEl.innerHTML =
+      '<div class="fa-sp-banner ' + p.cls + '">' +
+        avatarHtml +
+        '<div><div class="fa-sp-title">' + p.name + '</div><div class="fa-sp-handle">' + p.handle + '</div></div>' +
+      '</div>' +
+      '<div class="fa-sp-body">' +
+        '<p class="fa-sp-desc">' + descText + '</p>' +
+        statsHtml +
+        reposHtml +
+        '<div class="fa-sp-actions">' +
+          '<a href="' + p.url + '" target="_blank" rel="noopener" class="fa-sp-open ' + p.cls + '">Abrir ' + p.name + ' ↗</a>' +
+          '<button type="button" class="fa-copy-btn" id="fa-sp-copy-btn">Copiar enlace</button>' +
+        '</div>' +
+      '</div>';
+
+    const spCopy = document.getElementById('fa-sp-copy-btn');
+    if (spCopy) spCopy.addEventListener('click', () => copyText(p.url, spCopy));
+
+    if (key === 'gh' && !ghCache) {
+      Promise.all([
+        fetch('https://api.github.com/users/tempMufld28').then(r => r.ok ? r.json() : null),
+        fetch('https://api.github.com/users/tempMufld28/repos?sort=updated&per_page=3').then(r => r.ok ? r.json() : [])
+      ]).then(([user, repos]) => {
+        ghCache = { user, repos: Array.isArray(repos) ? repos : [] };
+        renderPreview('gh');
+      }).catch(() => {});
+    }
+  }
+
+  rows.forEach(row => {
+    const net = row.dataset.net;
+    const select = () => {
+      rows.forEach(r => r.classList.remove('is-selected'));
+      row.classList.add('is-selected');
+      renderPreview(net);
+    };
+    row.addEventListener('mouseenter', select);
+    row.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      select();
     });
   });
+
+  document.querySelectorAll('.fa-copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
+  });
+
+  renderPreview('ig');
 })();
 </script>
