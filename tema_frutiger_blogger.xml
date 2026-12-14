@@ -321,12 +321,6 @@ a:hover {
   background: linear-gradient(180deg, rgba(134, 239, 172, 0.72), rgba(34, 197, 94, 0.62));
   color: #063318; font-weight: 600;
 }
-.fa-wmp-archive-link {
-  display: block; margin-top: 8px; text-align: center; font-size: 11px; font-weight: 600;
-  color: #0d5085; background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(150, 195, 224, 0.85); border-radius: 4px; padding: 4px 6px;
-}
-.fa-wmp-archive-link:hover { background: rgba(255, 255, 255, 0.85); }
 
 /* GIFs laterales */
 .fa-gif-stack { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -346,6 +340,8 @@ a:hover {
 .fa-social-orbs {
   display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 10px; width: 100%;
 }
+.fa-social-row { display: flex; align-items: center; }
+.fa-social-url, .fa-copy-btn { display: none; }
 .fa-sorb {
   position: relative; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; color: #ffffff;
@@ -385,6 +381,7 @@ a:hover {
   text-align: right; font-size: 20px; font-weight: 600; color: #0b263b;
   margin-bottom: 8px; overflow-x: auto; box-shadow: inset 0 1px 3px rgba(0, 40, 80, 0.12);
 }
+.fa-win7-sci { display: none; }
 .fa-win7-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
 .fa-w7k {
   font-family: var(--fa-font); font-size: 13px; font-weight: 600; color: #0f2c44;
@@ -480,9 +477,89 @@ a:hover {
 .sidebar .widget.fa-maximized .widget-content {
   flex: 1 1 auto;
   overflow: auto !important;
+  display: flex;
+  flex-direction: column;
 }
 @media (max-width: 640px) {
   .sidebar .widget.fa-maximized { inset: 12px !important; }
+}
+
+/* === LAYOUTS MAXIMIZADOS POR VENTANA === */
+.sidebar .widget.fa-maximized .fa-user-card {
+  flex-direction: row; align-items: center; justify-content: center; gap: 36px; height: 100%; padding: 20px 36px;
+}
+.sidebar .widget.fa-maximized .fa-user-avatar {
+  width: clamp(160px, 26vw, 280px); height: clamp(160px, 26vw, 280px);
+}
+.sidebar .widget.fa-maximized .fa-user-meta {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.sidebar .widget.fa-maximized .fa-user-bio {
+  font-size: clamp(18px, 2.2vw, 26px); font-weight: 600; color: #0b3c61; line-height: 1.45;
+}
+
+.sidebar .widget.fa-maximized .fa-social-widget {
+  flex-direction: row; align-items: center; gap: 24px; height: 100%; padding: 16px 24px;
+}
+.sidebar .widget.fa-maximized .fa-social-banner {
+  width: clamp(170px, 28vw, 310px); flex-shrink: 0;
+}
+.sidebar .widget.fa-maximized .fa-social-orbs {
+  flex-direction: column; align-items: stretch; justify-content: center; gap: 12px; flex: 1; min-width: 0;
+}
+.sidebar .widget.fa-maximized .fa-social-row {
+  display: flex; align-items: center; gap: 12px; padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.58); border: 1px solid rgba(130, 178, 212, 0.78);
+  border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.sidebar .widget.fa-maximized .fa-social-url {
+  display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13.5px; font-weight: 600; color: #0b4a78;
+}
+.sidebar .widget.fa-maximized .fa-copy-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-family: var(--fa-font); font-size: 12px; font-weight: 600; color: #0b2d48;
+  padding: 5px 12px; border-radius: 5px; border: 1px solid #4c89b5; cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #d4ecfa 49%, #aad6f2 51%, #e1f2fc 100%);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+.sidebar .widget.fa-maximized .fa-copy-btn:hover { filter: brightness(1.06); }
+.sidebar .widget.fa-maximized .fa-copy-btn.is-copied {
+  color: #ffffff; border-color: #15803d;
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 49%, #15803d 51%, #22c55e 100%);
+}
+
+.sidebar .widget.fa-maximized .fa-wmp { height: 100%; display: flex; flex-direction: column; padding: 16px; }
+.sidebar .widget.fa-maximized .fa-wmp-screen { padding: 14px 18px; gap: 14px; }
+.sidebar .widget.fa-maximized .fa-wmp-vis { width: 52px; height: 52px; font-size: 24px; }
+.sidebar .widget.fa-maximized .fa-wmp-title { font-size: 17px; }
+.sidebar .widget.fa-maximized .fa-wmp-time { font-size: 13px; }
+.sidebar .widget.fa-maximized .fa-wmp-controls { gap: 10px; margin: 4px 0; }
+.sidebar .widget.fa-maximized .fa-wmp-btn { width: 42px; height: 34px; }
+.sidebar .widget.fa-maximized .fa-wmp-play { width: 54px; height: 34px; }
+.sidebar .widget.fa-maximized .fa-wmp-vol { width: 140px; }
+.sidebar .widget.fa-maximized .fa-wmp-list { flex: 1 1 auto; max-height: none; margin-top: 10px; padding: 6px; }
+.sidebar .widget.fa-maximized .fa-wmp-list li { font-size: 14px; padding: 8px 12px; }
+
+.sidebar .widget.fa-maximized .fa-win7-calc { height: 100%; display: flex; flex-direction: column; padding: 16px; gap: 10px; }
+.sidebar .widget.fa-maximized .fa-win7-disp { font-size: 32px; padding: 14px 18px; margin-bottom: 0; }
+.sidebar .widget.fa-maximized .fa-win7-sci { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.sidebar .widget.fa-maximized .fa-win7-keys { flex: 1 1 auto; gap: 8px; }
+.sidebar .widget.fa-maximized .fa-w7k { font-size: 16px; padding: 10px 4px; }
+
+.sidebar .widget.fa-maximized .fa-gif-stack {
+  flex-direction: row; align-items: stretch; justify-content: center; gap: 16px; width: 100%; height: 100%; padding: 10px;
+}
+.sidebar .widget.fa-maximized .fa-gif-item {
+  flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: contain;
+  background: rgba(255, 255, 255, 0.35); padding: 8px;
+}
+
+@media (max-width: 720px) {
+  .sidebar .widget.fa-maximized .fa-user-card,
+  .sidebar .widget.fa-maximized .fa-social-widget {
+    flex-direction: column; padding: 14px;
+  }
 }
 
 .fa-win-backdrop {
@@ -612,10 +689,6 @@ body#layout .main-outer { width: 50%; }
     <input type="range" id="fa-wmp-vol" class="fa-wmp-vol" min="0" max="1" step="0.05" value="0.7" aria-label="Volumen"/>
   </div>
   <ul class="fa-wmp-list" id="fa-wmp-list" aria-label="Lista de reproducción"></ul>
-  <!-- EDITAR AQUÍ: Enlace inferior -->
-  <a href="https://frutigeraeroarchive.org/music_players/local" target="_blank" rel="noopener" class="fa-wmp-archive-link">
-    Abrir reproductor de Frutiger Aero Archive ↗
-  </a>
   <audio id="fa-wmp-audio" preload="metadata"></audio>
 </div>
 <script>
@@ -728,22 +801,63 @@ body#layout .main-outer { width: 50%; }
               <b:widget-setting name='content'><![CDATA[
 <div class="fa-social-widget">
   <img src="https://cdn.jsdelivr.net/gh/tempMufld28/frutiger-aero-blogspot@main/assets/invitacion_redes.gif" alt="Invitación a mis redes sociales" class="fa-social-banner" loading="lazy"/>
-  <!-- EDITAR AQUÍ: Enlaces de redes sociales en una sola línea -->
+  <!-- EDITAR AQUÍ: Enlaces de redes sociales (en barra: 1 línea; maximizado: icono + URL + Copiar) -->
   <nav class="fa-social-orbs" aria-label="Redes sociales">
-    <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="Instagram" title="Instagram">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-    </a>
-    <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="Facebook" title="Facebook">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z"/></svg>
-    </a>
-    <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="TikTok" title="TikTok">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15 2.5h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V10a5.7 5.7 0 0 0-.9-.1A5.8 5.8 0 1 0 15 15.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-2.7-1.6z"/></svg>
-    </a>
-    <a href="https://github.com/tempMufld28" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
-    </a>
+    <div class="fa-social-row">
+      <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==" target="_blank" rel="noopener" class="fa-social-url">https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==</a>
+      <button type="button" class="fa-copy-btn" data-copy="https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==">Copiar</button>
+    </div>
+    <div class="fa-social-row">
+      <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/share/1EQHTD9nuo/" target="_blank" rel="noopener" class="fa-social-url">https://www.facebook.com/share/1EQHTD9nuo/</a>
+      <button type="button" class="fa-copy-btn" data-copy="https://www.facebook.com/share/1EQHTD9nuo/">Copiar</button>
+    </div>
+    <div class="fa-social-row">
+      <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-sorb fa-sorb-green" aria-label="TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15 2.5h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V10a5.7 5.7 0 0 0-.9-.1A5.8 5.8 0 1 0 15 15.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-2.7-1.6z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" class="fa-social-url">https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc</a>
+      <button type="button" class="fa-copy-btn" data-copy="https://www.tiktok.com/@tempmuf?is_from_webapp=1&amp;sender_device=pc">Copiar</button>
+    </div>
+    <div class="fa-social-row">
+      <a href="https://github.com/tempMufld28" target="_blank" rel="noopener" class="fa-sorb fa-sorb-blue" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+      </a>
+      <a href="https://github.com/tempMufld28" target="_blank" rel="noopener" class="fa-social-url">https://github.com/tempMufld28</a>
+      <button type="button" class="fa-copy-btn" data-copy="https://github.com/tempMufld28">Copiar</button>
+    </div>
   </nav>
 </div>
+<script>
+(function() {
+  document.querySelectorAll('.fa-copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.dataset.copy;
+      const done = () => {
+        btn.textContent = '¡Copiado!';
+        btn.classList.add('is-copied');
+        setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('is-copied'); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+})();
+</script>
 ]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
@@ -757,6 +871,23 @@ body#layout .main-outer { width: 50%; }
               <b:widget-setting name='content'><![CDATA[
 <div class="fa-win7-calc" tabindex="0" role="application" aria-label="Calculadora Windows 7">
   <div class="fa-win7-disp" id="fa-win7-disp" aria-live="polite">0</div>
+  <div class="fa-win7-sci">
+    <button type="button" class="fa-w7k fa-w7k-op" id="fa-deg-btn" data-k="DEG">DEG</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="sin(">sin</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="cos(">cos</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="tan(">tan</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="sqrt(">√</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="log(">log</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="ln(">ln</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="^2">x²</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="^">xʸ</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="INV">1/x</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="(">(</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k=")">)</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="π">π</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="e">e</button>
+    <button type="button" class="fa-w7k fa-w7k-op" data-k="SIGN">±</button>
+  </div>
   <div class="fa-win7-keys">
     <button type="button" class="fa-w7k fa-w7k-op" data-k="C">C</button>
     <button type="button" class="fa-w7k fa-w7k-op" data-k="DEL">⌫</button>
@@ -782,24 +913,43 @@ body#layout .main-outer { width: 50%; }
 (function() {
   const disp = document.getElementById('fa-win7-disp');
   const calc = document.querySelector('.fa-win7-calc');
+  const degBtn = document.getElementById('fa-deg-btn');
   let expr = "";
+  let useDeg = true;
   function safeCompute(str) {
-    if (!/^[0-9+\-*/.() ]+$/.test(str)) return "Error";
+    if (!/^[0-9+\-*/.^() πe,a-z]+$/i.test(str)) return "Error";
     try {
-      const res = Function('"use strict"; return (' + str + ')')();
-      return Number.isFinite(res) ? String(Math.round(res * 1e8) / 1e8) : "Error";
+      const toRad = x => useDeg ? (x * Math.PI / 180) : x;
+      const scope = {
+        sin: x => Math.sin(toRad(x)),
+        cos: x => Math.cos(toRad(x)),
+        tan: x => Math.tan(toRad(x)),
+        sqrt: x => Math.sqrt(x),
+        log: x => Math.log10(x),
+        ln: x => Math.log(x)
+      };
+      const jsExpr = str
+        .replace(/π/g, '(Math.PI)')
+        .replace(/\be\b/g, '(Math.E)')
+        .replace(/\^/g, '**')
+        .replace(/\b(sin|cos|tan|sqrt|log|ln)\(/g, 'scope.$1(');
+      const res = Function('scope', '"use strict"; return (' + jsExpr + ')')(scope);
+      return Number.isFinite(res) ? String(Math.round(res * 1e10) / 1e10) : "Error";
     } catch { return "Error"; }
   }
   function handleKey(k) {
+    if (k === 'DEG') { useDeg = !useDeg; if (degBtn) degBtn.textContent = useDeg ? 'DEG' : 'RAD'; return; }
     if (k === 'C') expr = "";
     else if (k === 'DEL') expr = expr.slice(0, -1);
     else if (k === '=') expr = expr ? safeCompute(expr) : "";
+    else if (k === 'INV') expr = expr ? safeCompute('1/(' + expr + ')') : "";
+    else if (k === 'SIGN') expr = expr ? (expr.startsWith('-') ? expr.slice(1) : '-' + expr) : "";
     else { if (expr === "Error") expr = ""; expr += k; }
     disp.textContent = expr || "0";
   }
   calc.querySelectorAll('.fa-w7k').forEach(btn => btn.addEventListener('click', () => handleKey(btn.dataset.k)));
   calc.addEventListener('keydown', e => {
-    if (/^[0-9+\-*/.]$/.test(e.key)) { e.preventDefault(); handleKey(e.key); }
+    if (/^[0-9+\-*/.^()]$/.test(e.key)) { e.preventDefault(); handleKey(e.key); }
     else if (e.key === 'Enter') { e.preventDefault(); handleKey('='); }
     else if (e.key === 'Backspace') { e.preventDefault(); handleKey('DEL'); }
     else if (e.key === 'Escape') { e.preventDefault(); handleKey('C'); }

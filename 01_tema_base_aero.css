@@ -216,8 +216,179 @@ a:hover {
   display: flex !important; flex-direction: column !important;
   box-shadow: 0 18px 50px rgba(0, 22, 48, 0.55), inset 0 1px 0 rgba(255,255,255,0.9) !important;
 }
-.sidebar .widget.fa-maximized .widget-content { flex: 1 1 auto; overflow: auto !important; }
+.sidebar .widget.fa-maximized .widget-content { flex: 1 1 auto; overflow: auto !important; display: flex; flex-direction: column; }
 @media (max-width: 640px) { .sidebar .widget.fa-maximized { inset: 12px !important; } }
+
+/* === LAYOUTS MAXIMIZADOS POR VENTANA === */
+/* 1. Perfil de Usuario: GIF a la izquierda, texto centrado a la derecha */
+.sidebar .widget.fa-maximized .fa-user-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  height: 100%;
+  padding: 20px 36px;
+}
+.sidebar .widget.fa-maximized .fa-user-avatar {
+  width: clamp(160px, 26vw, 280px);
+  height: clamp(160px, 26vw, 280px);
+}
+.sidebar .widget.fa-maximized .fa-user-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.sidebar .widget.fa-maximized .fa-user-bio {
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 600;
+  color: #0b3c61;
+  line-height: 1.45;
+}
+
+/* 2. Redes Sociales: GIF a la izquierda, filas con icono + URL + botón Copiar a la derecha */
+.sidebar .widget.fa-maximized .fa-social-widget {
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  padding: 16px 24px;
+}
+.sidebar .widget.fa-maximized .fa-social-banner {
+  width: clamp(170px, 28vw, 310px);
+  flex-shrink: 0;
+}
+.sidebar .widget.fa-maximized .fa-social-orbs {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.sidebar .widget.fa-maximized .fa-social-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(130, 178, 212, 0.78);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.sidebar .widget.fa-maximized .fa-social-url {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0b4a78;
+}
+.sidebar .widget.fa-maximized .fa-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--fa-font);
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b2d48;
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid #4c89b5;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #d4ecfa 49%, #aad6f2 51%, #e1f2fc 100%);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+.sidebar .widget.fa-maximized .fa-copy-btn:hover { filter: brightness(1.06); }
+.sidebar .widget.fa-maximized .fa-copy-btn.is-copied {
+  color: #ffffff;
+  border-color: #15803d;
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 49%, #15803d 51%, #22c55e 100%);
+}
+
+/* 3. Reproductor: abarca todo el espacio maximizado */
+.sidebar .widget.fa-maximized .fa-wmp {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+.sidebar .widget.fa-maximized .fa-wmp-screen { padding: 14px 18px; gap: 14px; }
+.sidebar .widget.fa-maximized .fa-wmp-vis { width: 52px; height: 52px; font-size: 24px; }
+.sidebar .widget.fa-maximized .fa-wmp-title { font-size: 17px; }
+.sidebar .widget.fa-maximized .fa-wmp-time { font-size: 13px; }
+.sidebar .widget.fa-maximized .fa-wmp-controls { gap: 10px; margin: 4px 0; }
+.sidebar .widget.fa-maximized .fa-wmp-btn { width: 42px; height: 34px; }
+.sidebar .widget.fa-maximized .fa-wmp-play { width: 54px; height: 34px; }
+.sidebar .widget.fa-maximized .fa-wmp-vol { width: 140px; }
+.sidebar .widget.fa-maximized .fa-wmp-list {
+  flex: 1 1 auto;
+  max-height: none;
+  margin-top: 10px;
+  padding: 6px;
+}
+.sidebar .widget.fa-maximized .fa-wmp-list li { font-size: 14px; padding: 8px 12px; }
+
+/* 4. Calculadora: se vuelve científica y ocupa todo el espacio */
+.sidebar .widget.fa-maximized .fa-win7-calc {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 10px;
+}
+.sidebar .widget.fa-maximized .fa-win7-disp {
+  font-size: 32px;
+  padding: 14px 18px;
+  margin-bottom: 0;
+}
+.sidebar .widget.fa-maximized .fa-win7-sci {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.sidebar .widget.fa-maximized .fa-win7-keys {
+  flex: 1 1 auto;
+  gap: 8px;
+}
+.sidebar .widget.fa-maximized .fa-w7k {
+  font-size: 16px;
+  padding: 10px 4px;
+}
+
+/* 5. Stamps & GIFs: horizontal y repartiendo el mismo espacio para cada GIF */
+.sidebar .widget.fa-maximized .fa-gif-stack {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+}
+.sidebar .widget.fa-maximized .fa-gif-item {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 8px;
+}
+
+@media (max-width: 720px) {
+  .sidebar .widget.fa-maximized .fa-user-card,
+  .sidebar .widget.fa-maximized .fa-social-widget {
+    flex-direction: column;
+    padding: 14px;
+  }
+}
 .fa-win-backdrop {
   position: fixed; inset: 0; background: rgba(6, 30, 52, 0.36);
   backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 9998; display: none;
