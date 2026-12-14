@@ -986,7 +986,7 @@ body#layout .main-outer { width: 50%; }
   <div class='fa-win-backdrop' id='fa-win-backdrop'/>
   <div aria-label='Ventanas cerradas' class='fa-taskbar' id='fa-taskbar'/>
 
-  <script><![CDATA[
+  <script>//<![CDATA[
   (function() {
     function initAeroWindows() {
       const widgets = document.querySelectorAll('.sidebar .widget');
@@ -1102,6 +1102,6 @@ body#layout .main-outer { width: 50%; }
       initAeroWindows();
     }
   })();
-  ]]></script>
+  //]]></script>
 </body>
 </html>
