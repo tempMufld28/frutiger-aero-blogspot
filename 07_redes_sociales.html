@@ -133,6 +133,7 @@
       name: 'Instagram',
       handle: '@tdm.amy832',
       url: 'https://www.instagram.com/tdm.amy832?fqnt=MXc0cTZhOHA4cDdiaA==',
+      avatar: 'assets/avatar_ig.jpg',
       desc: 'Fotos, historias y momentos en mi perfil de Instagram.'
     },
     fb: {
@@ -140,6 +141,7 @@
       name: 'Facebook',
       handle: 'Perfil de Facebook',
       url: 'https://www.facebook.com/share/1EQHTD9nuo/',
+      avatar: 'assets/avatar_fb.jpg',
       desc: 'Publicaciones, memes y contacto directo en Facebook.'
     },
     tt: {
@@ -190,7 +192,9 @@
 
     previewEl.className = 'fa-social-preview ' + p.cls;
 
-    let avatarHtml = '<div class="fa-sp-avatar">' + iconSvg + '</div>';
+    let avatarHtml = p.avatar
+      ? '<img class="fa-sp-avatar" src="' + p.avatar + '" alt="' + p.name + ' avatar">'
+      : '<div class="fa-sp-avatar">' + iconSvg + '</div>';
     let descText = p.desc;
     let statsHtml = '';
     let reposHtml = '';
