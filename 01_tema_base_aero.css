@@ -265,8 +265,10 @@ a:hover {
   min-width: 0;
 }
 .sidebar .widget.fa-maximized .fa-social-banner {
-  max-height: 135px;
-  width: auto;
+  width: min(100%, 360px);
+  max-height: 280px;
+  height: auto;
+  object-fit: contain;
   align-self: center;
 }
 .sidebar .widget.fa-maximized .fa-social-orbs {

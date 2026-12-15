@@ -506,7 +506,7 @@ a:hover {
   display: flex; flex-direction: column; justify-content: center; gap: 14px; flex: 1.05; min-width: 0;
 }
 .sidebar .widget.fa-maximized .fa-social-banner {
-  max-height: 135px; width: auto; align-self: center;
+  width: min(100%, 360px); max-height: 280px; height: auto; object-fit: contain; align-self: center;
 }
 .sidebar .widget.fa-maximized .fa-social-orbs {
   flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; width: 100%;
